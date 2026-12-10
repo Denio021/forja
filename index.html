@@ -64,7 +64,7 @@
       cursor: pointer;
     }
 
-    /* Camada Globo 3D */
+    /* Camada Globo 3D Realista */
     #globo-canvas {
       position: fixed;
       inset: 0;
@@ -77,20 +77,6 @@
     }
     #globo-canvas.visivel {
       opacity: 1;
-    }
-
-    /* Ponto voador */
-    .ponto-voo {
-      position: fixed;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--acento-claro) 0%, var(--acento) 55%, rgba(242,166,90,0) 100%);
-      box-shadow: 0 0 18px 4px rgba(242, 166, 90, 0.7);
-      z-index: 3;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, -50%);
     }
 
     /* Navegação Fixa */
@@ -452,7 +438,7 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 24px;
-      margin-bottom: 6vh;
+      margin-bottom: 5vh;
     }
     .alternador {
       display: inline-flex;
@@ -483,61 +469,36 @@
       color: #9e4b00;
     }
 
-    .lista-modulos {
+    .investimento-destaque {
       border-top: 1px solid var(--fio);
-    }
-    .modulo-linha {
-      display: grid;
-      grid-template-columns: auto 1.2fr 1.5fr auto;
-      align-items: baseline;
-      gap: 24px;
-      padding: 26px 0;
       border-bottom: 1px solid var(--fio);
-      transition: color 0.3s ease, padding-left 0.35s var(--ease-out);
-    }
-    .modulo-linha:hover {
-      padding-left: 12px;
-    }
-    .modulo-linha.destaque {
-      color: var(--tinta);
-    }
-    .modulo-linha__nome {
-      font-size: clamp(28px, 4.4vw, 68px);
-      font-weight: 450;
-      font-variation-settings: "wdth" 125;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .modulo-linha__spec {
-      font-size: 15px;
-      color: var(--tinta-2);
-    }
-    .modulo-linha__tag {
-      font-size: 14px;
-      font-variation-settings: "wdth" 110;
-      color: var(--acento);
-      text-align: right;
-    }
-
-    .planos__resumo {
-      margin-top: 48px;
+      padding: 40px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 28px;
+    }
+    .investimento-valor {
+      font-size: clamp(48px, 7.5vw, 118px);
+      font-weight: 450;
+      font-variation-settings: "wdth" 125;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      color: var(--tinta);
     }
     .planos__frase {
       font-size: clamp(18px, 1.5vw, 23px);
       color: var(--tinta-2);
       line-height: 1.4;
+      margin-top: 12px;
     }
     .planos__frase strong {
       color: var(--tinta);
       font-weight: 500;
     }
     .planos__garantia {
-      margin-top: 16px;
+      margin-top: 10px;
       font-size: 13px;
       color: var(--tinta-3);
     }
@@ -779,17 +740,6 @@
       .entregaveis {
         grid-template-columns: 1fr 1fr;
       }
-      .modulo-linha {
-        grid-template-columns: auto 1fr;
-        gap: 10px 14px;
-      }
-      .modulo-linha__spec {
-        grid-column: 2;
-      }
-      .modulo-linha__tag {
-        grid-column: 2;
-        text-align: left;
-      }
       .numero-par, .numero-par--inv {
         grid-template-columns: 1fr;
       }
@@ -808,13 +758,11 @@
 <body>
 
   <canvas id="globo-canvas" aria-hidden="true"></canvas>
-  <span class="ponto-voo" id="ponto-voo" aria-hidden="true"></span>
 
   <header class="nav" id="nav">
     <nav class="nav__links nav__links--esq" aria-label="Navegação principal">
       <a href="#metodo" class="link-fio">Método</a>
       <a href="#simulador" class="link-fio">Seu Projeto</a>
-      <a href="#conteudo" class="link-fio">O Curso</a>
       <a href="#investimento" class="link-fio">Investimento</a>
     </nav>
     <a href="#" class="nav__marca">Forja</a>
@@ -915,10 +863,10 @@
       </div>
     </section>
 
-    <!-- 04 — CONTEÚDO E INVESTIMENTO -->
-    <section class="planos" id="conteudo">
+    <!-- 04 — INVESTIMENTO (350 MT / 5000 Kz) -->
+    <section class="planos" id="investimento">
       <div class="planos__topo">
-        <h2 class="h2" id="investimento">Tudo o que<br />você vai dominar.</h2>
+        <h2 class="h2">Acesso completo<br />sem mensalidades.</h2>
 
         <div class="alternador" role="group" aria-label="Escolher moeda">
           <button type="button" class="ativo" data-moeda="MT">Moçambique <span class="tag-acento">350 MT</span></button>
@@ -926,42 +874,13 @@
         </div>
       </div>
 
-      <div class="lista-modulos">
-        <div class="modulo-linha destaque">
-          <span class="bolinha" style="background:var(--acento); border-color:var(--acento); box-shadow:0 0 10px var(--acento);"></span>
-          <div class="modulo-linha__nome">01. Estrutura</div>
-          <div class="modulo-linha__spec">Como planejar ofertas e textos persuasivos usando o ChatGPT</div>
-          <div class="modulo-linha__tag">Módulo 1</div>
-        </div>
-
-        <div class="modulo-linha">
-          <span class="bolinha"></span>
-          <div class="modulo-linha__nome">02. Design</div>
-          <div class="modulo-linha__spec">Comandos exatos para gerar layouts modernos, escuros e responsivos</div>
-          <div class="modulo-linha__tag">Módulo 2</div>
-        </div>
-
-        <div class="modulo-linha">
-          <span class="bolinha"></span>
-          <div class="modulo-linha__nome">03. Publicação</div>
-          <div class="modulo-linha__spec">Colocando seu site no ar de graça na Vercel e conectando pagamentos</div>
-          <div class="modulo-linha__tag">Módulo 3</div>
-        </div>
-
-        <div class="modulo-linha">
-          <span class="bolinha"></span>
-          <div class="modulo-linha__nome">04. Prompts</div>
-          <div class="modulo-linha__spec">Biblioteca pronta para copiar, colar e adaptar para qualquer nicho</div>
-          <div class="modulo-linha__tag">Bónus Incluso</div>
-        </div>
-      </div>
-
-      <div class="planos__resumo">
+      <div class="investimento-destaque">
         <div>
+          <div class="investimento-valor" id="valor-destaque">350 MT</div>
           <p class="planos__frase">
-            Curso completo <strong>Forja — Sites com ChatGPT</strong> por <strong id="preco-resumo">350 MT</strong> (pagamento único).
+            Pagamento único para o curso <strong>Forja — Sites com ChatGPT</strong> (<strong id="preco-resumo">350 MT</strong>).
           </p>
-          <p class="planos__garantia">Acesso imediato após confirmação · Aulas práticas passo a passo · Sem mensalidades.</p>
+          <p class="planos__garantia">Acesso imediato após confirmação · Aulas práticas passo a passo · Sem taxas mensais.</p>
         </div>
 
         <div class="cta-grupo">
@@ -1059,8 +978,8 @@
         <h3>O Curso</h3>
         <ul>
           <li><a href="#metodo">Como funciona</a></li>
-          <li><a href="#conteudo">Módulos</a></li>
           <li><a href="#simulador">Simular projeto</a></li>
+          <li><a href="#investimento">Investimento</a></li>
         </ul>
       </div>
 
@@ -1076,7 +995,7 @@
         <h3>Navegação</h3>
         <ul>
           <li><a href="#topo">Voltar ao topo</a></li>
-          <li><a href="#investimento">Investimento</a></li>
+          <li><a href="#investimento">Garantir vaga</a></li>
         </ul>
       </div>
     </div>
